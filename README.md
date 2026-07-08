@@ -39,9 +39,10 @@ ds/
 ```bash
 git clone git@github.com:kenshin-morioka/ds.git
 cd ds
-uv sync            # 依存関係のインストール（.venv 作成）
-git config core.hooksPath .githooks   # pre-push で ruff / pytest を実行する hook を有効化
+make setup         # uv インストール（未導入時）→ 依存同期 → hook 有効化 → テスト実行
 ```
+
+`make help` でタスク一覧（test / lint / fetch / build / notebook / streamlit 等）を表示できる。
 
 TensorFlow / Keras が必要な場合のみ:
 
