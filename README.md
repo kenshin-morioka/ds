@@ -40,6 +40,7 @@ ds/
 git clone git@github.com:kenshin-morioka/ds.git
 cd ds
 uv sync            # 依存関係のインストール（.venv 作成）
+git config core.hooksPath .githooks   # pre-push で ruff / pytest を実行する hook を有効化
 ```
 
 TensorFlow / Keras が必要な場合のみ:
