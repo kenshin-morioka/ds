@@ -1,0 +1,42 @@
+# 国連 世界人口推計（WPP 2024）年齢5歳階級・男女別人口
+name: wpp_population_age_sex
+description: 国連 World Population Prospects 2024 の年齢5歳階級・男女別人口（raw は全地域、processed は G7 のみ）
+source: United Nations, World Population Prospects 2024（PopulationByAge5GroupSex, Medium variant）
+source_url: https://population.un.org/wpp/assets/Excel%20Files/1_Indicator%20(Standard)/CSV_FILES/WPP2024_PopulationByAge5GroupSex_Medium.csv.gz
+license: CC BY 3.0 IGO（出典記載により利用可）
+acquired_at: 2026-07-08
+update_frequency: 2年ごと（WPP 改訂時。改訂時は URL のファイル名も変わる）
+raw_path: datasets/raw/wpp_population_age_sex/WPP2024_PopulationByAge5GroupSex_Medium.csv.gz
+processed_path: datasets/processed/wpp_population_age_sex_g7.parquet
+notes: >
+  raw は全地域・1950〜2100年（約30MB gz）。processed は G7（日米英独仏伊加）のみに絞る。
+  2023年までが実績値、2024年以降は中位推計（Medium）。原典の人口は千人単位だが
+  processed では人数に換算。再取得は scripts/fetch_world_stats.py。
+columns:
+  - name: iso3
+    type: string
+    description: ISO 3166-1 alpha-3 国コード
+  - name: country
+    type: string
+    description: 国名（英語）
+  - name: variant
+    type: string
+    description: 推計バリアント（Medium）
+  - name: year
+    type: int
+    description: 西暦（年）
+  - name: age_group
+    type: string
+    description: 年齢5歳階級（"0-4"〜"100+"）
+  - name: age_start
+    type: int
+    description: 年齢階級の下限
+  - name: population_male
+    type: int
+    description: 男性人口（人）
+  - name: population_female
+    type: int
+    description: 女性人口（人）
+  - name: population_total
+    type: int
+    description: 総人口（人）

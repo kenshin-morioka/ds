@@ -5,7 +5,11 @@
 Usage: uv run python scripts/build_jp_gov_stats.py
 """
 
-from ds.processing.jp_gov_stats import process_census_population, process_cpi_annual
+from ds.processing.jp_gov_stats import (
+    process_census_age_sex,
+    process_census_population,
+    process_cpi_annual,
+)
 from ds.utils.paths import PROCESSED_DIR, RAW_DIR
 
 
@@ -13,6 +17,11 @@ def main() -> None:
     dst = process_census_population(
         RAW_DIR / "census_population_pref" / "census_population_pref.csv",
         PROCESSED_DIR / "census_population_pref.parquet",
+    )
+    print(f"wrote {dst}")
+    dst = process_census_age_sex(
+        RAW_DIR / "census_population_age_sex" / "census_population_age_sex.csv",
+        PROCESSED_DIR / "census_population_age_sex.parquet",
     )
     print(f"wrote {dst}")
     dst = process_cpi_annual(

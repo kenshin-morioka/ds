@@ -1,0 +1,35 @@
+# 世界銀行 WDI 主要経済指標（全世界）
+name: wdi_economic_indicators
+description: 世界銀行 World Development Indicators の主要経済指標（GDP・1人当たりGDP・GDP成長率・インフレ率・失業率、全世界）
+source: World Bank, World Development Indicators（指標別 CSV ダウンロード API）
+source_url: https://api.worldbank.org/v2/en/indicator/{indicator_code}?downloadformat=csv
+license: CC BY 4.0（出典記載により利用可）
+acquired_at: 2026-07-08
+update_frequency: 年数回（世界銀行の更新に追随。再取得で最新化）
+raw_path: datasets/raw/wdi_economic_indicators/<indicator_code>.zip
+processed_path: datasets/processed/wdi_economic_indicators.parquet
+notes: >
+  指標コード: NY.GDP.MKTP.CD（GDP 現行米ドル）/ NY.GDP.PCAP.CD（1人当たり GDP）/
+  NY.GDP.MKTP.KD.ZG（GDP 成長率%）/ FP.CPI.TOTL.ZG（インフレ率%）/
+  SL.UEM.TOTL.ZS（失業率% ILO推計）。processed は縦持ちで値のない国・年の行は除く。
+  iso3 には国のほか地域集計（WLD=世界、OED=OECD 等）も含まれる。
+  再取得は scripts/fetch_world_stats.py。
+columns:
+  - name: country
+    type: string
+    description: 国・地域名（英語）
+  - name: iso3
+    type: string
+    description: ISO 3166-1 alpha-3 国コードまたは地域集計コード
+  - name: indicator_name
+    type: string
+    description: 指標名（英語）
+  - name: indicator_code
+    type: string
+    description: WDI 指標コード
+  - name: year
+    type: int
+    description: 西暦（年）
+  - name: value
+    type: float
+    description: 指標値（単位は指標による）

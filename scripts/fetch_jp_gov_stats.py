@@ -10,6 +10,8 @@ from ds.utils.paths import RAW_DIR
 DATASETS = {
     # 国勢調査 時系列データ 男女別人口 - 全国・都道府県 (1920年〜)
     "census_population_pref": "000031524010",
+    # 国勢調査 時系列データ 年齢5歳階級・男女別人口 - 全国 (1920年〜)
+    "census_population_age_sex": "000031524030",
     # 消費者物価指数 2020年基準 中分類指数 全国 年平均 (1970年〜)
     "cpi_2020base_annual": "000032103936",
 }

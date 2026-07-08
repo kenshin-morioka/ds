@@ -6,7 +6,11 @@
 from pathlib import Path
 
 from ds.ingestion.loaders import load_parquet
-from ds.processing.jp_gov_stats import process_census_population, process_cpi_annual
+from ds.processing.jp_gov_stats import (
+    process_census_age_sex,
+    process_census_population,
+    process_cpi_annual,
+)
 
 FIXTURES = Path(__file__).parent / "fixtures"
 
@@ -35,6 +39,17 @@ def test_process_census_population(tmp_path):
     # 非調査値 (「-」) は null になる
     okinawa_1945 = df.filter((df["pref_code"] == "47") & (df["year"] == 1945))
     assert okinawa_1945["population_total"][0] is None
+
+
+def test_process_census_age_sex(tmp_path):
+    parquet_path = process_census_age_sex(
+        FIXTURES / "census_population_age_sex_sample.csv", tmp_path / "census_age.parquet"
+    )
+    df = load_parquet(parquet_path)
+    # 末尾の注記行 (列数不一致) は除去される
+    assert df.shape == (3, 7)
+    assert df["age_group"].to_list() == ["総数", "0～4歳", "110歳以上"]
+    assert df["population_total"][1] == 7457715
 
 
 def test_process_cpi_annual(tmp_path):
