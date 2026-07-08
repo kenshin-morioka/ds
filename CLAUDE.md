@@ -9,11 +9,13 @@
 
 ## よく使うコマンド
 
+`make help` でタスク一覧を表示。主なもの:
+
 ```bash
-uv run pytest                                  # テスト
-uv run ruff check                              # Lint
-uv run python scripts/fetch_jp_gov_stats.py    # 日本の統計を再取得 → build_jp_gov_stats.py で Parquet 化
-uv run python scripts/fetch_world_stats.py     # 世界の統計を再取得 → build_world_stats.py で Parquet 化
+make setup    # 環境構築 (uv インストール → 依存同期 → hook 有効化 → テスト)
+make check    # Lint + テスト (pre-push 相当)
+make fetch    # 全データセットの raw を再取得 (e-Stat / 国連 WPP / 世界銀行 WDI)
+make build    # raw から processed (Parquet) を再生成
 ```
 
 ## データ追加の勘所
