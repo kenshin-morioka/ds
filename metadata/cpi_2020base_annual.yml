@@ -1,0 +1,20 @@
+# 消費者物価指数 2020年基準 中分類指数（全国・年平均）
+name: cpi_2020base_annual
+description: 消費者物価指数（CPI）2020年基準 長期時系列データ 中分類指数（全国・年平均、1970年〜）
+source: 総務省統計局「消費者物価指数 2020年基準 長期時系列データ」（e-Stat statInfId=000032103936）
+source_url: https://www.e-stat.go.jp/stat-search/file-download?statInfId=000032103936&fileKind=1
+license: e-Stat 利用規約（出典記載により複製・改変・再配布可、CC BY 4.0 互換）
+acquired_at: 2026-07-08
+update_frequency: 年1回（年平均確報公表時）
+raw_path: datasets/raw/cpi_2020base_annual/cpi_2020base_annual.csv
+processed_path: datasets/processed/cpi_2020base_annual.parquet
+notes: >
+  raw の 2〜6 行目（英語名・品目符号・連番・ウエイト）は processed では除去。
+  未調査期間の値（「…」等）は null。再取得は scripts/fetch_jp_gov_stats.py。
+columns:
+  - name: year
+    type: int
+    description: 西暦（年）
+  - name: （品目列）
+    type: float
+    description: 中分類ごとの指数（2020年=100）。総合・食料・住居・光熱・水道など約60列。
