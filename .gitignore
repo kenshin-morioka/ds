@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+build/
+dist/
+
+# Tooling caches
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.mypy_cache/
+
+# データ本体は Git に含めない（サンプルのみ許可）
+# 巨大データは将来的に Git LFS / S3 / Cloudflare R2 へ移行する前提
+datasets/raw/*
+datasets/processed/*
+datasets/external/*
+!datasets/raw/sample/
+!datasets/processed/.gitkeep
+!datasets/external/.gitkeep
+
+# Streamlit
+.streamlit/secrets.toml
+
+# OS / Editor
+.DS_Store
+.idea/
+.vscode/
+
+# Environment
+.env
