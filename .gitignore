@@ -12,14 +12,8 @@ dist/
 .ipynb_checkpoints/
 .mypy_cache/
 
-# データ本体は Git に含めない（サンプルのみ許可）
-# 巨大データは将来的に Git LFS / S3 / Cloudflare R2 へ移行する前提
-datasets/raw/*
-datasets/processed/*
-datasets/external/*
-!datasets/raw/sample/
-!datasets/processed/.gitkeep
-!datasets/external/.gitkeep
+# データセット (datasets/ 配下) は Git 管理下に置く
+# 総容量が 10GB を超えたら S3 へ移行する（docs/adding-datasets.md 参照）
 
 # Streamlit
 .streamlit/secrets.toml

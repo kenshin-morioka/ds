@@ -16,9 +16,9 @@
 ```text
 ds/
 ├── datasets/
-│   ├── raw/          # 取得した元データ（無加工・サンプル以外は Git 管理外）
-│   ├── processed/    # 分析用に加工したデータ（Parquet・Git 管理外）
-│   └── external/     # 外部参照データ（Git 管理外）
+│   ├── raw/          # 取得した元データ（無加工）
+│   ├── processed/    # 分析用に加工したデータ（Parquet）
+│   └── external/     # 外部参照データ
 ├── metadata/         # データセットごとの出典・ライセンス・カラム定義
 ├── notebooks/        # EDA 専用（本格的なロジックは書かない）
 ├── apps/streamlit/   # Streamlit アプリ
@@ -90,6 +90,12 @@ JUPYTER_PORT=8889 docker compose up notebook
 - **CSV (raw)**: 取得元の形式をそのまま保存し、人が直接確認できる・再現性の起点になる
 - **Parquet (processed)**: 列指向で高速・型情報を保持・圧縮効率が高く、Polars / DuckDB との相性が良い
 
+### データの Git 管理と S3 移行基準
+
+`datasets/` 配下はすべて Git にコミットする。総容量が **10GB を超えたら S3 へ移行**する
+（ディレクトリ構造は維持し、`src/ds/utils/paths.py` の参照先切り替えで対応できるようにする）。
+1 ファイル 100MB を超えるものは GitHub にコミットできないため、分割するか移行を前倒しする。
+
 ### ライセンス・出典管理
 
 データ本体とメタデータを分離する。各データセットの出典・ライセンス・取得日・更新頻度・カラム定義を
@@ -105,6 +111,6 @@ JUPYTER_PORT=8889 docker compose up notebook
 - [ ] GitHub Actions による CI（pytest / ruff / Docker build）
 - [ ] 実データセットの追加（e-Stat・気象庁などのオープンデータ）
 - [ ] データ取得の定期実行（scheduler）
-- [ ] 巨大データの外部ストレージ移行（S3 / Cloudflare R2）
+- [ ] データ総容量 10GB 超過時の S3 移行
 - [ ] DuckDB ベースのローカルデータカタログ整備
 - [ ] ML パイプラインのサンプル追加（scikit-learn → TensorFlow）
