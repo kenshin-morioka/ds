@@ -1,0 +1,22 @@
+# データセットメタデータ（テンプレートを兼ねるサンプル）
+name: tokyo_weather_2023
+description: 東京の月別平均気温・降水量のサンプルデータ（動作確認用の架空値）
+source: このリポジトリで生成したサンプルデータ（実測値ではない）
+license: CC0 (パブリックドメイン相当・自由に利用可)
+acquired_at: 2026-07-08
+update_frequency: なし（固定サンプル）
+raw_path: datasets/raw/sample/tokyo_weather_2023.csv
+processed_path: datasets/processed/tokyo_weather_2023.parquet
+columns:
+  - name: date
+    type: date
+    description: 観測日（各月15日）
+  - name: city
+    type: string
+    description: 都市名
+  - name: avg_temp_c
+    type: float
+    description: 月平均気温（摂氏）
+  - name: precipitation_mm
+    type: float
+    description: 月間降水量（mm）

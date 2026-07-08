@@ -1,0 +1,34 @@
+services:
+  notebook:
+    build: .
+    command: >
+      jupyter lab
+      --ip=0.0.0.0
+      --port=8888
+      --no-browser
+      --allow-root
+      --ServerApp.token=''
+      --ServerApp.root_dir=/app
+    ports:
+      # ホスト側ポートは JUPYTER_PORT で上書き可能
+      - "${JUPYTER_PORT:-8888}:8888"
+    volumes:
+      - ./datasets:/app/datasets
+      - ./notebooks:/app/notebooks
+      - ./src:/app/src
+      - ./metadata:/app/metadata
+
+  streamlit:
+    build: .
+    command: >
+      streamlit run apps/streamlit/app.py
+      --server.address=0.0.0.0
+      --server.port=8501
+      --server.headless=true
+    ports:
+      # ホスト側ポートは STREAMLIT_PORT で上書き可能（例: STREAMLIT_PORT=8502 docker compose up streamlit）
+      - "${STREAMLIT_PORT:-8501}:8501"
+    volumes:
+      - ./datasets:/app/datasets
+      - ./apps:/app/apps
+      - ./src:/app/src
