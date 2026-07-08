@@ -1,0 +1,8 @@
+類・品目,総合,生鮮食品を除く総合,食料
+Group/Item,All items,"All items, less fresh food",Food
+類・品目符号(Group/Item code),0001,0161,0002
+含類総連番(Serial number),1,2,7
+ウエイト(Weight),10000,9604,2626
+ウエイト１万分比(Weight per 10000),10000,9604,2626
+1970  ,31.5,…,25.5
+2024  ,108.5,107.9,117.8
