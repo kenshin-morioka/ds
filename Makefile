@@ -28,13 +28,15 @@ lint: ## Lint (ruff) を実行
 
 check: lint test ## Lint + テスト (pre-push 相当)
 
-fetch: ## 全データセットの raw を再取得 (e-Stat / 国連 WPP / 世界銀行 WDI)
+fetch: ## 全データセットの raw を再取得 (e-Stat / 国連 WPP / 世界銀行 WDI / 国交省)
 	uv run python scripts/fetch_jp_gov_stats.py
 	uv run python scripts/fetch_world_stats.py
+	uv run python scripts/fetch_property_price_index.py
 
 build: ## raw から processed (Parquet) を再生成
 	uv run python scripts/build_jp_gov_stats.py
 	uv run python scripts/build_world_stats.py
+	uv run python scripts/build_property_price_index.py
 	uv run python scripts/build_sample_dataset.py
 
 notebook: ## JupyterLab を起動 (http://localhost:8888)

@@ -1,0 +1,44 @@
+# 国土交通省 不動産価格指数（住宅）
+name: property_price_index_residential
+description: 国土交通省 不動産価格指数（住宅）。全国・地方ブロック・三大都市圏・東京都/愛知県/大阪府別の月次指数（住宅総合・住宅地・戸建住宅・マンション、2010年平均=100）
+source: 国土交通省「不動産価格指数（住宅）」（公表ページの Excel）
+source_url: https://www.mlit.go.jp/totikensangyo/totikensangyo_tk5_000085.html
+license: 政府標準利用規約準拠（出典記載により利用・再配布可）。ただし2008年3月以前のデータ引用時は国土交通省に加え（公社）東京都不動産鑑定士協会の出典明示が必要
+acquired_at: 2026-07-11
+update_frequency: 月次（毎月末頃に約3ヶ月前の月分を公表。再取得で最新化）
+raw_path: datasets/raw/property_price_index_residential/fudousan_kakaku_shisu_jutaku.xlsx
+processed_path: datasets/processed/property_price_index_residential.parquet
+notes: >
+  約30万件/年の不動産取引価格情報をもとにヘドニック法で算出された品質調整済み価格指数。
+  Excel の直リンクは公表のたびに変わりうるため、fetch スクリプトが公表ページから
+  「不動産価格指数（住宅）」のリンクを抽出してダウンロードする
+  （scripts/fetch_property_price_index.py）。
+  series=original は原系列（change_pct は対前年同月比）、series=seasonally_adjusted は
+  季節調整済系列（change_pct は対前月比）。地域は全国・9地方ブロック・三大都市圏
+  （南関東圏・名古屋圏・京阪神圏）・東京都・愛知県・大阪府の16区分で、市区町村別はない。
+  全国は2008年4月以降、東京都などは1984年4月以降（マンションは2007年4月以降）。
+columns:
+  - name: region
+    type: string
+    description: 地域名（全国 / 北海道地方〜九州・沖縄地方 / 南関東圏・名古屋圏・京阪神圏 / 東京都・愛知県・大阪府）
+  - name: region_en
+    type: string
+    description: 地域名（英語）
+  - name: series
+    type: string
+    description: original（原系列）| seasonally_adjusted（季節調整済）
+  - name: property_type
+    type: string
+    description: 住宅総合 / 住宅地 / 戸建住宅 / マンション（区分所有）
+  - name: month
+    type: date
+    description: 対象年月（月初日に正規化）
+  - name: index
+    type: float
+    description: 不動産価格指数（2010年平均=100）
+  - name: change_pct
+    type: float
+    description: 変化率%（原系列は対前年同月比、季節調整済は対前月比。算出不能な月は null）
+  - name: samples
+    type: int
+    description: 指数算出に使われた取引サンプル数
