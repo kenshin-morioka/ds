@@ -53,10 +53,23 @@
   - 単位は指標ごとに異なる（米ドル / %）。`indicator_code` で必ずフィルタして使う
 - **使いどころ**: 経済成長・インフレ・失業の国際比較、人口データと組み合わせた一人当たり分析、日本の CPI との突合
 
+## property_price_index_residential — 不動産価格指数（住宅）
+
+- **内容**: 国交省の月次・品質調整済み住宅価格指数（2010年平均=100）。住宅総合・住宅地・戸建住宅・マンションの4種別 × 原系列/季節調整済 × 16地域（全国・9地方ブロック・三大都市圏・東京都/愛知県/大阪府）
+- **期間**: 全国は2008年4月〜、東京都などは1984年4月〜（マンションは2007年4月〜）。毎月末頃に約3ヶ月前の月分が公表される
+- **出典**: 国土交通省「[不動産価格指数](https://www.mlit.go.jp/totikensangyo/totikensangyo_tk5_000085.html)」
+- **注意点**:
+  - `change_pct` の意味が系列で異なる（`series = "original"` は対前年同月比、`"seasonally_adjusted"` は対前月比）
+  - 地域は都道府県（東京都・愛知県・大阪府）が最小粒度。市区町村別（大田区など）は不動産情報ライブラリ API（要・無料APIキー）が必要
+  - 直近数ヶ月分の値は取引の登記反映ラグでサンプル数が少なく、公表のたびに遡及改定される。raw を再取得すると過去の値も変わりうる
+  - 2008年3月以前のデータ引用時は国土交通省に加え（公社）東京都不動産鑑定士協会の出典明示が必要
+- **使いどころ**: 住宅価格トレンドのモニタリング（例: 東京都マンションの推移で購入・引っ越しタイミングを検討）、CPI と組み合わせた実質価格の分析
+
 ## 共通事項
 
 - **ライセンス**: 出典記載により利用・再配布可（e-Stat 利用規約 / CC BY 3.0 IGO / CC BY 4.0。詳細は各 `metadata/*.yml`）
 - **再取得**:
   - 日本の統計: `uv run python scripts/fetch_jp_gov_stats.py` → `uv run python scripts/build_jp_gov_stats.py`
   - 世界の統計: `uv run python scripts/fetch_world_stats.py` → `uv run python scripts/build_world_stats.py`
+  - 不動産価格指数: `uv run python scripts/fetch_property_price_index.py` → `uv run python scripts/build_property_price_index.py`
 - **加工内容**: エンコーディング変換（Shift_JIS → UTF-8）、注記行・メタ行の除去、非数値の null 化、縦持ち化・単位換算。詳細は `src/ds/processing/`

@@ -3,6 +3,16 @@
 個人用のデータレイク兼データサイエンスリポジトリ。
 統計データ・オープンデータの収集・管理から、分析・可視化・機械学習までを一貫して行う。
 
+## 公開ダッシュボード
+
+分析結果は Streamlit Community Cloud でダッシュボードとして公開している。
+
+**https://kenshin.streamlit.app**
+
+- エントリポイントは [apps/streamlit/app.py](apps/streamlit/app.py)。main ブランチへのマージで自動的に再デプロイされる
+- データを更新する場合は `make fetch && make build` で `datasets/processed/` の Parquet を再生成してコミットする
+- 無料枠のため、しばらくアクセスがないとスリープする（初回アクセス時の起動に数十秒かかる）
+
 ## 技術スタック
 
 - **言語・環境**: Python 3.12 / uv / Docker / Docker Compose
