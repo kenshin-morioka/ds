@@ -5,7 +5,7 @@ description = "Personal data lake & data science repository"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
-    "jupyterlab>=4.0",
+    "jupyterlab>=4.6.4",
     "polars>=1.0",
     "pandas>=2.0",
     "duckdb>=1.0",
